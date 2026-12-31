@@ -263,9 +263,11 @@
 		margin-top: 2rem;
 		background: var(--on-accent);
 		color: var(--accent);
-		&:hover {
-			background: var(--paper);
-			color: var(--ink);
+		@media (hover: hover) {
+			&:hover {
+				background: var(--paper);
+				color: var(--ink);
+			}
 		}
 	}
 	:focus-visible {

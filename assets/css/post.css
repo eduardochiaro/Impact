@@ -341,9 +341,15 @@
 		font-size: 0.875rem;
 		font-weight: 600;
 		cursor: pointer;
-		&:hover, &.is-copied {
+		&.is-copied {
 			background: var(--accent);
 			color: var(--on-accent);
+		}
+		@media (hover: hover) {
+			&:hover {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
 		}
 		&:focus-visible {
 			outline-color: #e9ecf5;
