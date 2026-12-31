@@ -11,7 +11,6 @@
 	{{/match}}
 
 	<link rel="preload" as="script" href="{{asset "built/main.js"}}" />
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.0.1/styles/github-dark.min.css" integrity="sha512-rO+olRTkcf304DQBxSWxln8JXCzTHlKnIdnMUwYvQa9/Jd4cQaNkItIUj6Z4nvW1dqK0SKXLbn9h4KwZTNtAyw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="{{asset "built/main.css"}}" />
 
 	{{!-- This tag outputs all your advanced SEO meta, structured data, and other important settings, it should always be the last tag before the closing head tag --}}
@@ -60,7 +59,9 @@
 	{{!-- Cloned into every code block by assets/js/code.js --}}
 	<template id="copy-code"><button type="button" class="copy-code" aria-live="polite" data-copied="{{t "Copied"}}">{{t "Copy"}}</button></template>
 
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.0.1/highlight.min.js" integrity="sha512-W7EehcwtSbRF63FIQlXEOOd5mnq0Et0V0nUOvwcUvjnCKgOLLYbqriQxEQSp63sfrkryxIg/A/O8v8O18QwQCQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	{{#is "post, page"}}
+	<script src="{{asset "built/highlight.js"}}"></script>
+	{{/is}}
 	<script src="{{asset "built/main.js"}}"></script>
 
 	{{!-- Ghost outputs required functional scripts with this tag - it should always be the last thing before the closing body tag --}}

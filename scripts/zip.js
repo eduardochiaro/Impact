@@ -6,7 +6,7 @@ import {zipSync} from 'fflate';
 
 const root = join(import.meta.dirname, '..');
 const include = ['package.json', 'LICENSE', 'assets/built', 'assets/fonts', 'assets/images', 'locales', 'partials'];
-const required = ['package.json', 'index.hbs', 'post.hbs', 'assets/built/main.css', 'assets/built/main.js'];
+const required = ['package.json', 'index.hbs', 'post.hbs', 'assets/built/main.css', 'assets/built/main.js', 'assets/built/highlight.js'];
 
 const templates = (await readdir(root)).filter(name => name.endsWith('.hbs'));
 const files = {};

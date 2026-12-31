@@ -1,6 +1,6 @@
 /**
  * Code blocks: language name, copy button, highlighting and a line per span for the CSS line numbers.
- * highlight.js itself is loaded from a CDN in default.hbs.
+ * highlight.js itself is a separate file, see highlight.js in this folder.
  */
 export function initCode() {
 	for (const code of document.querySelectorAll('.article-content pre > code')) {

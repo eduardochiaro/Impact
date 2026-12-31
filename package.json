@@ -14,7 +14,7 @@
   "type": "module",
   "scripts": {
     "build:css": "tailwindcss -i assets/css/main.css -o assets/built/main.css --minify",
-    "build:js": "esbuild assets/js/main.js --bundle --minify --target=es2022 --outfile=assets/built/main.js",
+    "build:js": "esbuild assets/js/main.js assets/js/highlight.js --bundle --minify --target=es2022 --outdir=assets/built",
     "build": "npm run build:css && npm run build:js",
     "dev": "npm run build:js -- --watch=forever & npm run build:css -- --watch=always",
     "zip": "npm run build && node scripts/zip.js",
@@ -37,6 +37,7 @@
     "@tailwindcss/cli": "^4.3.5",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
+    "highlight.js": "^11.13.0",
     "tailwindcss": "^4.3.5"
   },
   "config": {

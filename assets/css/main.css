@@ -3,6 +3,7 @@
 @source "../../*.hbs";
 @source "../../partials";
 
+@import "highlight.js/styles/github-dark.css";
 @import "./fonts.css";
 @import "./global.css";
 @import "./body.css";
