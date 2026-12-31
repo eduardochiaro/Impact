@@ -1,51 +1,36 @@
 {{!< default}}
 
-<section id="author">
-	<div class="container max-w-6xl mx-auto relative px-6 xl:px-0 py-10 md:py-5 md:flex gap-6">
-		<div class="flex-1">
-			{{#author}}
-			<div class="bg-primary-50 md:w-52 rounded author-card mb-6 mx-auto">
-				{{#if profile_image}}
-				<img class="author-profile-pic" src="{{profile_image}}" alt="{{name}}" />
-				{{else}}
-				<span class="author-profile-pic">{{> "icons/avatar"}}</span>
-				{{/if}}
-				<h1 class="my-4">{{name}}</h1>
-				<p>
-				{{#if bio}}
-					{{bio}}
-				{{else}}
-					{{plural ../pagination.total empty='No posts' singular='% post' plural='% posts'}} published
-				{{/if}}
-				</p>
-
-				<div class="author-profile-meta my-4">
-					{{#if location}}
-					<div class="author-profile-location">📍 {{location}}</div>
-					{{/if}}
-					<div class="author-icons flex items-center gap-2">
-						{{#if website}}
-						<a class="icon" href="{{website}}" target="_blank" rel="noopener">{{> "icons/website"}}</a>
-						{{/if}}
-						{{#if twitter}}
-						<a class="icon" href="{{twitter_url}}" target="_blank" rel="noopener">{{> "icons/twitter"}}</a>
-						{{/if}}
-						{{#if facebook}}
-						<a class="icon" href="{{facebook_url}}" target="_blank" rel="noopener">{{> "icons/facebook"}}</a>
-						{{/if}}
-					</div>
-				</div>
-
-			</div>
-			{{/author}}
+{{#author}}
+<header class="author-intro wrap">
+	{{> "avatar"}}
+	<div>
+		<h1 class="page-title"><span class="marked">{{name}}</span></h1>
+		{{#if bio}}
+		<p class="lead">{{bio}}</p>
+		{{/if}}
+		<div class="post-meta">
+			{{#if location}}
+			<span>{{location}}</span>
+			{{/if}}
+			<span>{{plural ../pagination.total empty=(t "A collection of 0 posts") singular=(t "A collection of 1 post") plural=(t "A collection of {numberOfPosts} posts" numberOfPosts=../pagination.total)}}</span>
 		</div>
-
-		<div id="feed" class="post-feed">
-			<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-			{{#foreach posts}}
-				{{> "post-card"}}
-			{{/foreach}}
-			</div>
+		<div class="social-links">
+			{{#if website}}
+			<a class="icon" href="{{website}}" target="_blank" rel="noopener" aria-label="{{t "Website"}}">{{> "icons/website"}}</a>
+			{{/if}}
+			{{#social_accounts this}}
+			<a class="icon" href="{{href}}" target="_blank" rel="noopener" aria-label="{{name}}">{{#> (concat "icons/" type)}}{{name}}{{/undefined}}</a>
+			{{/social_accounts}}
 		</div>
 	</div>
-</section>
+</header>
+{{/author}}
+
+<div class="wrap">
+	<div class="feed">
+	{{#foreach posts}}
+		{{> "post-card"}}
+	{{/foreach}}
+	</div>
+	{{> "load-more"}}
+</div>

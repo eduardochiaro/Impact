@@ -1,0 +1,26 @@
+{{!-- Ghost shows this instead of its default box when the reader has no access to a post or page.
+      html is the free preview, empty if there is none. --}}
+{{{html}}}
+
+<aside class="content-cta">
+	{{> "icons/lock"}}
+	<h2>
+		{{#is "page"}}
+			{{#has visibility="paid"}}{{t "This page is for paying subscribers only"}}{{/has}}
+			{{#has visibility="members"}}{{t "This page is for subscribers only"}}{{/has}}
+			{{#has visibility="tiers"}}{{{t "This page is for subscribers on the {tiers} only" tiers=(tiers separator=", " lastSeparator=(t " and "))}}}{{/has}}
+		{{else}}
+			{{#has visibility="paid"}}{{t "This post is for paying subscribers only"}}{{/has}}
+			{{#has visibility="members"}}{{t "This post is for subscribers only"}}{{/has}}
+			{{#has visibility="tiers"}}{{{t "This post is for subscribers on the {tiers} only" tiers=(tiers separator=", " lastSeparator=(t " and "))}}}{{/has}}
+		{{/is}}
+	</h2>
+	{{#if @member}}
+		<a class="btn" href="#/portal/account/plans" data-portal="account/plans">{{t "Upgrade your account"}}</a>
+	{{else if @site.members_enabled}}
+		{{#unless @site.members_invite_only}}
+		<a class="btn" href="#/portal/signup" data-portal="signup">{{t "Subscribe now"}}</a>
+		{{/unless}}
+		<p>{{t "Already have an account?"}} <a href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a></p>
+	{{/if}}
+</aside>

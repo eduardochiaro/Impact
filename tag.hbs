@@ -1,43 +1,25 @@
 {{!< default}}
-{{#tag}}
-<section id="tagged" class="tag{{#unless feature_image}} bg-primary-50 no-image{{/unless}}">
-	<header class="article-header">
-		<div class="max-w-screen bg-slate-500 rounded-lg py-12 text-left">
-		{{#if feature_image}}
-			<figure class="article-image">
-				<img class="site-header-cover"
-						srcset="{{img_url feature_image size="s"}} 300w,
-										{{img_url feature_image size="m"}} 600w,
-										{{img_url feature_image size="l"}} 1000w,
-										{{img_url feature_image size="xl"}} 2000w"
-						sizes="(min-width: 1400px) 1400px, 92vw"
-						src="{{img_url feature_image size="xl"}}"
-						alt="{{title}}"
-				/>
-			</figure>
-		{{/if}}
-			<div class="w-full py-4 mx-auto relative mt-12 z-10 article-header-content">
-				<section class="article-tag">
-					<span class="badge badge-primary px-3 py-2" style="background-color: {{accent_color}};">A collection of {{plural ../pagination.total empty='zero posts' singular='% post' plural='% posts'}}</span>
-				</section>
-				<h1>{{name}}</h1>
-				{{#if description}}
-				<p class="d-block">{{description}}</p>
-				{{/if}}
-			</div>
-		</div>
-	</header>
-</section>
 
+{{#tag}}
+<header class="archive-header wrap">
+	<div>
+		<h1 class="page-title"><span class="marked">{{name}}</span></h1>
+		{{#if description}}
+		<p class="lead">{{description}}</p>
+		{{/if}}
+		<p class="archive-count">{{plural ../pagination.total empty=(t "A collection of 0 posts") singular=(t "A collection of 1 post") plural=(t "A collection of {numberOfPosts} posts" numberOfPosts=../pagination.total)}}</p>
+	</div>
+	{{#if feature_image}}
+	<img src="{{img_url feature_image size="l"}}" alt="" />
+	{{/if}}
+</header>
 {{/tag}}
 
-	<section class="container max-w-6xl mx-auto relative px-6 xl:px-0 py-10 md:py-20">
-		<div id="feed" class="post-feed pt-3">
-			<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-			{{#foreach posts}}
-				{{> "post-card"}}
-			{{/foreach}}
-			</div>
-		</div>
-	</section>
+<div class="wrap">
+	<div class="feed">
+	{{#foreach posts}}
+		{{> "post-card"}}
+	{{/foreach}}
+	</div>
+	{{> "load-more"}}
 </div>

@@ -1,0 +1,123 @@
+/* Ghost's editor cards. Ghost brings the basic styles (card_assets in package.json),
+   this adapts them to the page column and to dark mode. Those styles come after this file,
+   so the selectors have to be more specific. */
+.article .article-content {
+	.kg-card {
+		margin-block: 2.25em;
+		&:first-child {
+			margin-top: 0;
+		}
+	}
+
+	/* The rest of the page column, next to the byline and contents */
+	.kg-width-wide {
+		width: 100cqw;
+		max-width: none;
+	}
+
+	/* From edge to edge of the window, over the contents list */
+	.kg-width-full {
+		position: relative;
+		z-index: 1;
+		width: 100vw;
+		max-width: none;
+		margin-left: calc((min(100vw - 2 * var(--pad), 74rem) - 100vw) / 2 - var(--offset));
+		background-color: var(--paper);
+	}
+
+	figcaption {
+		margin-top: 0.75rem;
+		color: var(--muted);
+		font-size: 0.9375rem;
+		line-height: 1.5;
+	}
+
+	.kg-width-full figcaption {
+		padding-inline: var(--pad);
+	}
+
+	/* Cards with a white background in Ghost's own styles */
+	.kg-bookmark-card a.kg-bookmark-container,
+	.kg-file-card a.kg-file-card-container,
+	.kg-audio-card,
+	.kg-product-card-container {
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--raised);
+		box-shadow: none;
+		color: var(--ink);
+	}
+
+	.kg-toggle-card {
+		border-radius: var(--radius);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+
+	.kg-bookmark-title,
+	.kg-toggle-card h4.kg-toggle-heading-text {
+		color: var(--ink);
+	}
+
+	.kg-bookmark-card a.kg-bookmark-container:hover {
+		border-color: var(--muted);
+	}
+
+	.kg-file-card-filesize,
+	.kg-audio-time {
+		color: var(--muted);
+		opacity: 1;
+	}
+
+	/* White on the accent colour is not always readable */
+	a.kg-btn-accent,
+	a.kg-product-card-btn-accent,
+	.kg-callout-card-accent,
+	.kg-callout-card-accent a {
+		color: var(--on-accent);
+	}
+}
+
+.article-content .kg-image-card img {
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius);
+}
+
+.article-content .kg-width-full img {
+	border-radius: 0;
+}
+
+/* Highly specific styles for traditional Instagram embeds */
+iframe.instagram-media {
+	margin: 2em auto 0 !important;
+}
+
+/* Galleries
+/* ---------------------------------------------------------- */
+
+/* Galleries and images right after each other look like one big gallery */
+.article-content .kg-image-card + .kg-gallery-card,
+.article-content .kg-gallery-card + .kg-image-card,
+.article-content .kg-gallery-card + .kg-gallery-card {
+	margin-top: -1.5em;
+}
+
+.kg-gallery-row {
+	display: flex;
+	justify-content: center;
+}
+
+.kg-gallery-image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: var(--radius);
+}
+
+.kg-gallery-row:not(:first-of-type) {
+	margin-top: 0.75em;
+}
+
+.kg-gallery-image:not(:first-of-type) {
+	margin-left: 0.75em;
+}

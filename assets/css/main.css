@@ -1,0 +1,13 @@
+/* Only scan the templates, so classes mentioned elsewhere don't end up in the build. */
+@import "tailwindcss" source(none);
+@source "../../*.hbs";
+@source "../../partials";
+
+@import "./fonts.css";
+@import "./global.css";
+@import "./body.css";
+@import "./feed.css";
+@import "./post.css";
+@import "./kgsystem.css";
+@import "./lightbox.css";
+@import "./author.css";

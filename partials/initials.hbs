@@ -1,0 +1,1 @@
+{{!-- First letter of the first and last word of the name; separator="" splits a word into letters --}}{{#foreach (split name separator=" ")}}{{#if @first}}{{#foreach (split this separator="") limit="1"}}{{this}}{{/foreach}}{{else if @last}}{{#foreach (split this separator="") limit="1"}}{{this}}{{/foreach}}{{/if}}{{/foreach}}

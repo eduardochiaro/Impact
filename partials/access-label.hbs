@@ -1,0 +1,6 @@
+{{!-- Shown on cards of posts the current reader can't open --}}
+{{#unless access}}
+{{^has visibility="public"}}
+<span class="card-access">{{> "icons/lock"}} {{#has visibility="members"}}{{t "Members only"}}{{else}}{{t "Paid-members only"}}{{/has}}</span>
+{{/has}}
+{{/unless}}

@@ -1,0 +1,185 @@
+/* The site's accent colour is a highlighter pen: strokes behind the words that matter.
+   Everything else is ink on paper. Hex, because Ghost's comments read the computed rgb colour. */
+:root {
+	color-scheme: light dark;
+
+	--accent: var(--ghost-accent-color, #ffd400);
+	--paper: light-dark(#ffffff, #11141d);
+	--raised: light-dark(#eff2f8, #1b2030);
+	--ink: light-dark(#161b2c, #e9ecf5);
+	--muted: light-dark(#535b73, #a7afc6);
+	--line: light-dark(#d5dbe8, #30374b);
+	--code: light-dark(#161b2c, #090b11);
+
+	/* The accent, thinned until ink on top is readable whatever colour the owner picks */
+	--mark: light-dark(color-mix(in oklab, var(--accent) 42%, #ffffff), color-mix(in oklab, var(--accent) 38%, #11141d));
+	/* Black or white, whichever reads best on the plain accent */
+	--on-accent: oklch(from var(--accent) clamp(0, (0.57 - l) * 1000, 1) 0 0);
+
+	/* --gh-font-* are set by Ghost when a custom font is picked in the admin. */
+	--font-text: var(--gh-font-body, "Atkinson Hyperlegible Next", system-ui, sans-serif);
+	--font-display: var(--gh-font-heading, "Atkinson Hyperlegible Next", system-ui, sans-serif);
+	--font-code: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+
+	--pad: clamp(1.25rem, 4vw, 3rem);
+	--radius: 4px;
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+/* The font has no Vietnamese letters, and mixing two fonts within a word looks broken */
+:root:lang(vi) {
+	--font-text: var(--gh-font-body, system-ui, sans-serif);
+	--font-display: var(--gh-font-heading, system-ui, sans-serif);
+}
+
+body {
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-text);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	accent-color: var(--accent);
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-display);
+	font-weight: 750;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+::selection {
+	background: var(--mark);
+	color: var(--ink);
+}
+
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+main:focus {
+	outline: none;
+}
+
+/* Browsers paint an iframe white when it has no dark version of its own but the page is dark.
+   This keeps Ghost's comments, search and Portal see-through. */
+iframe {
+	color-scheme: light;
+}
+
+.wrap {
+	width: min(100% - 2 * var(--pad), 74rem);
+	margin-inline: auto;
+}
+
+/* The highlighter stroke. Goes on an inline element, so it follows every line of text. */
+.marked {
+	background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 82% / 100% 0.48em;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	padding-inline: 0.08em;
+	margin-inline: -0.08em;
+}
+
+.page-title {
+	font-size: clamp(2.25rem, 1.3rem + 4vw, 4.25rem);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
+
+.lead {
+	max-width: 42rem;
+	color: var(--muted);
+	font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+
+/* BTN */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	padding: 0.5rem 1.125rem;
+	border-radius: var(--radius);
+	background: var(--ink);
+	color: var(--paper);
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s;
+	&:hover {
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+	&:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+}
+
+.btn-quiet {
+	background: transparent;
+	color: var(--ink);
+	box-shadow: inset 0 0 0 1px var(--muted);
+	&:hover {
+		background: var(--mark);
+		color: var(--ink);
+	}
+}
+
+.icon {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: var(--radius);
+	color: var(--ink);
+	cursor: pointer;
+	svg {
+		width: 1.375rem;
+		height: 1.375rem;
+		fill: currentColor;
+	}
+	&:hover {
+		background: var(--mark);
+	}
+}
+
+.avatar {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	object-fit: cover;
+	background: var(--ink);
+	color: var(--paper);
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

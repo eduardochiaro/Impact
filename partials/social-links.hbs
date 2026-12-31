@@ -1,0 +1,7 @@
+{{!-- Every profile set in Ghost Admin, then RSS. Needs Ghost 6.39 for social_accounts --}}
+<div class="social-links">
+	{{#social_accounts @site}}
+	<a href="{{href}}" class="icon" target="_blank" rel="noopener" aria-label="{{name}}">{{#> (concat "icons/" type)}}{{name}}{{/undefined}}</a>
+	{{/social_accounts}}
+	<a href="{{@site.url}}/rss/" class="icon" aria-label="{{t "RSS"}}">{{> "icons/rss"}}</a>
+</div>

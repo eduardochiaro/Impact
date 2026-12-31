@@ -1,11 +1,5 @@
-{{#unless @member}}
-	<a class="btn p-0 flex items-center gap-2" alt="Login" href="#/portal/account">
-		<span class="icon border border-accent rounded-full md:hidden">{{>"icons/avatar"}}</span>
-		<span class="hidden md:block">Login</span>
-	</a>
+{{#if @member}}
+	<a class="icon" aria-label="{{t "Account"}}" href="#/portal/account">{{> "icons/avatar"}}</a>
 {{else}}
-	<a class="btn p-0 flex items-center gap-2" alt="Account" href="#/portal/account">
-		<span class="icon border border-accent rounded-full md:hidden">{{>"icons/avatar"}}</span>
-		<span class="hidden md:block">Account</span>
-	</a>
-{{/unless}}
+	<a class="icon" aria-label="{{t "Login"}}" href="#/portal/account">{{> "icons/avatar"}}</a>
+{{/if}}

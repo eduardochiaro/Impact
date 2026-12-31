@@ -1,0 +1,14 @@
+{{!-- Subscribe for visitors, Upgrade for free members, nothing for paying members --}}
+{{#if @site.members_enabled}}
+	{{#if @member}}
+		{{#unless @member.paid}}
+		{{#if @site.paid_members_enabled}}
+		<a class="btn" href="#/portal/account/plans" data-portal="account/plans">{{t "Upgrade"}}</a>
+		{{/if}}
+		{{/unless}}
+	{{else}}
+		{{#unless @site.members_invite_only}}
+		<a class="btn" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
+		{{/unless}}
+	{{/if}}
+{{/if}}

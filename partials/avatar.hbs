@@ -1,0 +1,2 @@
+{{!-- Photo of the current author, or their initials --}}
+{{#if profile_image}}<img class="avatar" src="{{img_url profile_image size="xs"}}" alt="" loading="lazy" />{{else}}<span class="avatar" aria-hidden="true">{{> "initials"}}</span>{{/if}}

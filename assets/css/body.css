@@ -1,0 +1,306 @@
+/* Off screen until focused with the keyboard */
+.skip-link {
+	position: absolute;
+	top: -5rem;
+	left: 1rem;
+	z-index: 50;
+	padding: 0.75rem 1rem;
+	border-radius: var(--radius);
+	background: var(--ink);
+	color: var(--paper);
+	&:focus {
+		top: 1rem;
+	}
+}
+
+/* HEADER */
+.site-header {
+	border-bottom: 1px solid var(--line);
+}
+
+.site-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	min-height: 4.5rem;
+}
+
+.site-name {
+	margin-right: auto;
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	img {
+		width: auto;
+		max-width: 10rem;
+		height: 2rem;
+		object-fit: contain;
+		object-position: left;
+	}
+}
+
+/* A logo made for light pages can disappear on dark ones, so owners can upload a second one */
+.logo-dark {
+	display: none;
+}
+
+:root[data-theme="dark"] .has-dark-logo {
+	.logo-light {
+		display: none;
+	}
+	.logo-dark {
+		display: block;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .has-dark-logo {
+		.logo-light {
+			display: none;
+		}
+		.logo-dark {
+			display: block;
+		}
+	}
+}
+
+.site-nav {
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.5rem;
+	}
+	a {
+		display: inline-block;
+		padding-block: 0.5rem;
+		font-weight: 600;
+		text-decoration: underline transparent 0.2em;
+		text-underline-offset: 0.35em;
+		&:hover {
+			text-decoration-color: var(--mark);
+		}
+		&[aria-current] {
+			text-decoration-color: var(--accent);
+		}
+	}
+}
+
+.site-bar .site-nav {
+	display: none;
+	margin-inline: 2rem auto;
+}
+
+.site-bar .btn {
+	margin-left: 0.5rem;
+	white-space: nowrap;
+}
+
+.header-tools {
+	display: flex;
+	gap: 0.25rem;
+}
+
+.site-bar .header-tools {
+	display: none;
+}
+
+.site-panel .header-tools {
+	margin: 0.75rem 0 0.25rem -0.6875rem;
+}
+
+@media (min-width: 40rem) {
+	.site-bar .header-tools {
+		display: flex;
+	}
+	.site-panel .header-tools {
+		display: none;
+	}
+}
+
+.site-panel {
+	padding-block: 0.5rem 1.5rem;
+	.site-nav ul {
+		flex-direction: column;
+		gap: 0;
+	}
+	.site-nav a {
+		display: block;
+		font-size: 1.25rem;
+	}
+}
+
+.social-links {
+	display: flex;
+	flex-wrap: wrap;
+	margin-left: -0.6875rem;
+}
+
+@media (min-width: 64rem) {
+	.site-name {
+		margin-right: 0;
+	}
+	.site-bar .site-nav {
+		display: block;
+	}
+	#buttonShowMenu, .site-panel {
+		display: none;
+	}
+}
+
+/* THEME SWITCH: shows what you switch to */
+.theme-switch .icon-sun {
+	display: none;
+}
+
+:root[data-theme="dark"] .theme-switch {
+	.icon-sun {
+		display: block;
+	}
+	.icon-moon {
+		display: none;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .theme-switch {
+		.icon-sun {
+			display: block;
+		}
+		.icon-moon {
+			display: none;
+		}
+	}
+}
+
+/* HOMEPAGE INTRO */
+.intro {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 2.5rem 4rem;
+	padding-block: clamp(3rem, 8vw, 6.5rem);
+	.lead {
+		margin-top: 1.25rem;
+	}
+	.page-title {
+		font-size: clamp(3rem, 1.5rem + 7vw, 6rem);
+	}
+	.marked {
+		animation: mark 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+	}
+	img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		border-radius: var(--radius);
+		object-fit: cover;
+	}
+}
+
+@keyframes mark {
+	from {
+		background-size: 0 0.48em;
+	}
+}
+
+@media (min-width: 48rem) {
+	.intro.has-cover {
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	}
+}
+
+/* Full-width picture, the other choice in the "Homepage header" setting.
+   Always dark, because the title is on top of the darkened picture. */
+.intro.is-full {
+	color-scheme: dark;
+	position: relative;
+	margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+	padding: clamp(5rem, 11vw, 9rem) var(--pad);
+	background: var(--paper);
+	color: var(--ink);
+	text-align: center;
+	> div {
+		position: relative;
+		z-index: 1;
+	}
+	.lead {
+		margin-inline: auto;
+		color: var(--ink);
+	}
+	img {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		aspect-ratio: auto;
+		border-radius: 0;
+		filter: brightness(0.45);
+	}
+	/* The featured post overlaps the picture */
+	&:has(+ .wrap > .featured-card) {
+		margin-bottom: -6rem;
+		padding-bottom: calc(clamp(5rem, 11vw, 9rem) + 6rem);
+	}
+}
+
+/* SUBSCRIBE: the one place with the accent at full strength */
+#subscribe {
+	padding-block: clamp(3rem, 7vw, 5.5rem);
+	background: var(--accent);
+	color: var(--on-accent);
+	h2 {
+		max-width: 44rem;
+		font-size: clamp(1.875rem, 1.2rem + 3vw, 3.25rem);
+		font-weight: 800;
+		letter-spacing: -0.025em;
+	}
+	p {
+		max-width: 38rem;
+		margin-top: 1rem;
+		font-size: 1.1875rem;
+	}
+	.btn {
+		margin-top: 2rem;
+		background: var(--on-accent);
+		color: var(--accent);
+		&:hover {
+			background: var(--paper);
+			color: var(--ink);
+		}
+	}
+	:focus-visible {
+		outline-color: var(--on-accent);
+	}
+}
+
+/* FOOTER */
+.site-footer {
+	padding-block: 3rem 4rem;
+	background: var(--raised);
+	.wrap {
+		display: grid;
+		gap: 1.5rem 3rem;
+	}
+	.site-nav a {
+		font-weight: 500;
+	}
+	.small-print {
+		color: var(--muted);
+		font-size: 0.9375rem;
+		a {
+			color: var(--ink);
+			text-decoration: underline var(--accent) 0.12em;
+			text-underline-offset: 0.2em;
+		}
+	}
+}
+
+@media (min-width: 48rem) {
+	.site-footer .wrap {
+		grid-template-columns: 1fr auto;
+		align-items: center;
+	}
+	.site-footer .site-nav ul, .site-footer .social-links {
+		justify-content: flex-end;
+	}
+}

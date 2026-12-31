@@ -1,12 +1,15 @@
-{{#unless @member}}
+{{#if @site.members_enabled}}
+{{#if @member}}
+	{{> "upgrade-banner"}}
+{{else}}
+{{#unless @site.members_invite_only}}
 <section id="subscribe">
-	<div class="text-center mx-auto max-w-xs md:max-w-2xl">
-		<h2>Subscribe to {{@site.title}}</h2>
+	<div class="wrap">
+		<h2>{{t "Subscribe to {sitetitle}" sitetitle=@site.title}}</h2>
 		<p>{{@custom.subscribe_homepage_text}}</p>
-		<a class="subscribe-button mt-10" href="#/portal/signup">
-			<div>Enter your email</div>
-			<span class="btn btn-primary">Subscribe</span>
-		</a>
+		<a class="btn" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
 	</div>
 </section>
 {{/unless}}
+{{/if}}
+{{/if}}

@@ -1,0 +1,7 @@
+{{#if @custom.show_author}}
+<span class="post-authors">
+	{{#foreach authors}}
+	<a href="{{url}}" aria-label="{{name}}" title="{{name}}">{{> "avatar"}}</a>
+	{{/foreach}}
+</span>
+{{/if}}

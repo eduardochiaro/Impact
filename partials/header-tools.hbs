@@ -1,0 +1,11 @@
+{{!-- In the header bar, or in the menu on small screens --}}
+<div class="header-tools">
+	{{#match @custom.color_scheme "Auto"}}
+	<button type="button" class="icon theme-switch" aria-label="{{t "Switch between light and dark"}}">{{> "icons/moon"}}{{> "icons/sun"}}</button>
+	{{/match}}
+	{{#if @custom.login_header_link}}
+	{{#if @site.members_enabled}}
+		{{> "login-button"}}
+	{{/if}}
+	{{/if}}
+</div>

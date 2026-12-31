@@ -1,0 +1,24 @@
+{{!-- Picture of a post in a list, or its tag's picture --}}
+{{#if feature_image}}
+<img class="post-card-image"
+	srcset="{{img_url feature_image size="s"}} 300w,
+			{{img_url feature_image size="m"}} 600w,
+			{{img_url feature_image size="l"}} 1000w"
+	sizes="{{sizes}}"
+	src="{{img_url feature_image size="m"}}"
+	alt="{{feature_image_alt}}"
+	loading="lazy"
+/>
+{{else}}
+{{#if primary_tag.feature_image}}
+<img class="post-card-image"
+	srcset="{{img_url primary_tag.feature_image size="s"}} 300w,
+			{{img_url primary_tag.feature_image size="m"}} 600w,
+			{{img_url primary_tag.feature_image size="l"}} 1000w"
+	sizes="{{sizes}}"
+	src="{{img_url primary_tag.feature_image size="m"}}"
+	alt=""
+	loading="lazy"
+/>
+{{/if}}
+{{/if}}

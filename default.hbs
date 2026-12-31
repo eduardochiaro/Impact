@@ -1,75 +1,65 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}">
+<html lang="{{@site.locale}}"{{#match @custom.color_scheme "Light"}} data-theme="light"{{/match}}{{#match @custom.color_scheme "Dark"}} data-theme="dark"{{/match}}>
 <head>
 	<title>{{meta_title}}</title>
 	<meta charset="utf-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-	<meta name="HandheldFriendly" content="True" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-	{{!-- Preload scripts --}}
-	<link rel="preload" as="style" href="{{asset "built/main.css"}}" />
+	{{#match @custom.color_scheme "Auto"}}
+	{{!-- The reader's own choice, set before the page is drawn so it doesn't flash. See assets/js/theme.js --}}
+	<script>try { const theme = localStorage.getItem('impact-theme'); if (theme) document.documentElement.dataset.theme = theme; } catch {}</script>
+	{{/match}}
+
 	<link rel="preload" as="script" href="{{asset "built/main.js"}}" />
-
-	<link rel="preconnect" href="https://fonts.gstatic.com">
-	<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.0.1/styles/github-dark.min.css" integrity="sha512-rO+olRTkcf304DQBxSWxln8JXCzTHlKnIdnMUwYvQa9/Jd4cQaNkItIUj6Z4nvW1dqK0SKXLbn9h4KwZTNtAyw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  {{!-- This tag outputs all your advanced SEO meta, structured data, and other important settings, it should always be the last tag before the closing head tag --}}
+	<link rel="stylesheet" href="{{asset "built/main.css"}}" />
 
-	<link rel="stylesheet" type="text/css" href="{{asset "built/main.css"}}">
+	{{!-- This tag outputs all your advanced SEO meta, structured data, and other important settings, it should always be the last tag before the closing head tag --}}
 	{{ghost_head}}
 </head>
 <body class="{{body_class}}">
-	<section id="navigation" class="absolute top-0 left-0 z-10 w-full px-5 xl:p-0">
-		<nav id="header" class="bg-primary-50 rounded py-2 px-3 md:px-6 container mx-auto mt-5 drop-shadow ">
-			<div class="flex items-center gap-2">
-				<div class="block md:hidden icon mr-4" id="buttonShowMenu">{{>"icons/menu"}}</div>
-				<a class="font-header font-semibold text-xl" href="{{@site.url}}">
+	<a class="skip-link" href="#main">{{t "Skip to content"}}</a>
+	<header class="site-header">
+		<div class="wrap">
+			<div class="site-bar">
+				<a class="site-name{{#if @custom.logo_for_dark_mode}} has-dark-logo{{/if}}" href="{{@site.url}}">
 					{{#if @site.logo}}
-						<img src="{{@site.logo}}" alt="{{@site.title}}" />
+						<img class="logo-light" src="{{@site.logo}}" alt="{{@site.title}}" />
+						{{#if @custom.logo_for_dark_mode}}
+						<img class="logo-dark" src="{{@custom.logo_for_dark_mode}}" alt="{{@site.title}}" />
+						{{/if}}
 					{{else}}
 						{{@site.title}}
 					{{/if}}
 				</a>
-				<div class="flex-auto">
-					<div class="hidden md:block">{{navigation}}</div>
-				</div>
-				<div id="navbarIcons" class="flex items-center gap-2 md:gap-6">
-					{{#if @site.facebook}}
-					<a href="{{facebook_url @site.facebook}}" class="icon">{{> "icons/facebook"}}</a>
-					{{/if}}
-					{{#if @site.twitter}}
-					<a href="{{twitter_url @site.twitter}}" class="icon">{{> "icons/twitter"}}</a>
-					{{/if}}
-					<a href="{{@site.url}}/rss/" class="icon">{{> "icons/rss"}}</a>
-					{{#if @custom.login_header_link}}
-						{{> "login-button"}}
-					{{/if}}
-				</div>
+				<nav class="site-nav" aria-label="{{@site.title}}">{{navigation}}</nav>
+				<button type="button" class="icon" aria-label="{{t "Search this site"}}" data-ghost-search>{{> "icons/search"}}</button>
+				{{> "header-tools"}}
+				{{> "header-cta"}}
+				<button type="button" class="icon" id="buttonShowMenu" aria-label="{{t "Toggle menu"}}" aria-expanded="false" aria-controls="navbarResponsive">{{> "icons/menu"}}</button>
 			</div>
-		</nav>
-		<div class="hidden bg-primary-50 rounded py-2 px-3 md:px-6 container mx-auto mt-5 drop-shadow z-50" id="navbarResponsive">
-			{{navigation}}
+			<div class="site-panel" id="navbarResponsive" hidden>
+				<nav class="site-nav" aria-label="{{t "Toggle menu"}}">{{navigation}}</nav>
+				{{> "header-tools"}}
+				{{> "social-links"}}
+			</div>
 		</div>
-	</section>
-	<section id="main">
+	</header>
+	<main id="main" class="overflow-x-clip" tabindex="-1">
 		{{{body}}}
-	</section>
-	<footer id="footer">
-		<div class="container max-w-xs md:max-w-6xl mx-auto px-0 md:px-10 xl:px-0">
-			<div class="grid grid-cols-1 md:grid-cols-2">
-				{{navigation type="secondary"}}
-				<div class="text-right mt-5 md:md-0">
-					<section class="copyright pr-3 mt-2"><a href="{{@site.url}}">{{@site.title}}</a> &copy; {{date format="YYYY"}}</section>
-					<section class="powered pl-2 mt-2">Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a></section>
-				</div>
-			</div>
+	</main>
+	<footer class="site-footer">
+		<div class="wrap">
+			<p class="site-name">{{@site.title}}</p>
+			<nav class="site-nav" aria-label="{{t "More links"}}">{{navigation type="secondary"}}</nav>
+			<p class="small-print">&copy; {{date format="YYYY"}} <a href="{{@site.url}}">{{@site.title}}</a>. {{{t "Powered by {ghostlink}" ghostlink="<a href=\"https://ghost.org/\" target=\"_blank\" rel=\"noopener\">Ghost</a>"}}}</p>
+			{{> "social-links"}}
 		</div>
 	</footer>
 
-	{{@config.lazyload}}
-	<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+	{{!-- Cloned into every code block by assets/js/code.js --}}
+	<template id="copy-code"><button type="button" class="copy-code" aria-live="polite" data-copied="{{t "Copied"}}">{{t "Copy"}}</button></template>
+
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.0.1/highlight.min.js" integrity="sha512-W7EehcwtSbRF63FIQlXEOOd5mnq0Et0V0nUOvwcUvjnCKgOLLYbqriQxEQSp63sfrkryxIg/A/O8v8O18QwQCQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 	<script src="{{asset "built/main.js"}}"></script>
 

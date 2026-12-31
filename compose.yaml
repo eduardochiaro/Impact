@@ -1,0 +1,36 @@
+# Local Ghost 6 to try the theme: mkdir -p dist && docker compose up -d --wait && npm run seed
+# http://localhost:2368 (admin: /ghost). Reset everything: docker compose down -v
+services:
+  ghost:
+    image: ghost:6-alpine
+    ports:
+      - "127.0.0.1:2368:2368"
+    environment:
+      NODE_ENV: development
+      url: http://localhost:2368
+      database__client: sqlite3
+      database__connection__filename: /var/lib/ghost/content/data/ghost.db
+      # No mail server here, so no login codes by email.
+      security__staffDeviceVerification: "false"
+    volumes:
+      - content:/var/lib/ghost/content
+      - .:/theme:ro
+    # Hide build output: Ghost also checks templates in subfolders, e.g. an unpacked dist/impact.
+    tmpfs:
+      - /theme/dist
+    # Symlink instead of mounting in content/themes: the image chowns that folder on start.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        mkdir -p content/themes
+        ln -sfn /theme content/themes/impact
+        chown -h node content/themes/impact
+        exec docker-entrypoint.sh node current/index.js
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:2368/ghost/api/admin/site/"]
+      interval: 2s
+      retries: 45
+
+volumes:
+  content:

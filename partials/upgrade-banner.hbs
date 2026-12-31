@@ -1,0 +1,11 @@
+{{!-- Takes the place of the subscribe banners for free members --}}
+{{#unless @member.paid}}
+{{#if @site.paid_members_enabled}}
+<section id="subscribe">
+	<div class="wrap">
+		<h2>{{t "Upgrade to a paid account to get full access."}}</h2>
+		<a class="btn" href="#/portal/account/plans" data-portal="account/plans">{{t "Upgrade your account"}}</a>
+	</div>
+</section>
+{{/if}}
+{{/unless}}

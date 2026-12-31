@@ -1,9 +1,9 @@
 {
   "name": "impact",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Ghost blogging theme",
   "engines": {
-    "ghost": ">=6.0.0"
+    "ghost": ">=6.39.0"
   },
   "license": "MIT",
   "author": {
@@ -11,10 +11,16 @@
     "email": "e.chiaro@gmail.com",
     "url": "https://www.eduardochiaro.com"
   },
+  "type": "module",
   "scripts": {
-    "dev": "gulp",
-    "zip": "gulp zip",
-    "design": "gulp design"
+    "build:css": "tailwindcss -i assets/css/main.css -o assets/built/main.css --minify",
+    "build:js": "esbuild assets/js/main.js --bundle --minify --target=es2022 --outfile=assets/built/main.js",
+    "build": "npm run build:css && npm run build:js",
+    "dev": "npm run build:js -- --watch=forever & npm run build:css -- --watch=always",
+    "zip": "npm run build && node scripts/zip.js",
+    "seed": "node scripts/seed.js",
+    "test": "node scripts/check-locales.js && npx --yes gscan@6 dist/impact.zip --zip --v6",
+    "design": "npm run build && esbuild --servedir=. --serve=127.0.0.1:8000"
   },
   "gpm": {
     "type": "theme",
@@ -28,33 +34,24 @@
     "ghost-theme"
   ],
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.2.2",
-    "autoprefixer": "^10.4.27",
-    "beeper": "^3.0.0",
-    "browser-sync": "^3.0.4",
-    "connect-livereload": "^0.6.1",
-    "cssnano": "^7.1.3",
-    "gulp": "^5.0.1",
-    "gulp-concat": "^2.6.1",
-    "gulp-noop": "^1.0.1",
-    "gulp-postcss": "^10.0.0",
-    "gulp-sass": "^6.0.1",
-    "gulp-uglify": "^3.0.2",
-    "gulp-zip": "^6.1.0",
-    "handlebars": "^4.7.9",
-    "jquery": "^4.0.0",
-    "livereload": "^0.10.3",
-    "minimist": "^1.2.8",
-    "open": "^11.0.0",
-    "postcss": "^8.5.8",
-    "postcss-color-mod-function": "^4.1.1",
-    "pump": "^3.0.4",
-    "sass": "^1.98.0",
-    "tailwindcss": "^4.2.2"
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "tailwindcss": "^4.3.5"
   },
   "config": {
     "posts_per_page": 9,
+    "card_assets": true,
     "custom": {
+      "homepage_header": {
+        "type": "select",
+        "options": [
+          "Picture beside title",
+          "Full-width picture"
+        ],
+        "default": "Picture beside title",
+        "group": "homepage"
+      },
       "subscribe_homepage_banner": {
         "type": "boolean",
         "default": false,
@@ -77,13 +74,23 @@
       "show_author": {
         "type": "boolean",
         "default": true
-      }
-    }
-  },
-  "targets": {
-    "main": {
-      "includeNodeModules": {
-        "*.scss": true
+      },
+      "color_scheme": {
+        "type": "select",
+        "options": [
+          "Auto",
+          "Light",
+          "Dark"
+        ],
+        "default": "Auto"
+      },
+      "logo_for_dark_mode": {
+        "type": "image"
+      },
+      "table_of_contents": {
+        "type": "boolean",
+        "default": true,
+        "group": "post"
       }
     }
   }
