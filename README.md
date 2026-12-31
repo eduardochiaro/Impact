@@ -1,8 +1,16 @@
-# Impact
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="designs/logo/logo-dark.svg">
+    <img src="designs/logo/logo.svg" alt="Impact" width="320">
+  </picture>
+</h1>
+
 Ghost blogging theme using [Tailwindcss](https://tailwindcss.com/).
 
-![screenshot](https://user-images.githubusercontent.com/206005/114797787-c5670000-9d48-11eb-8669-bc54050c496a.png)
-
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="designs/screenshot-dark.png">
+  <img src="designs/screenshot.png" alt="Homepage of a site with the Impact theme: title and cover image, featured post, list of posts">
+</picture>
 
 # Design
 Made for people who write about code. The site's accent colour is used as a highlighter pen on a plain page, so pick a bright one in Ghost Admin.
